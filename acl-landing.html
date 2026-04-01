@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>שיקום צולבת | Pulse Physio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0d1b2a;
+      --navy2:  #1b2e45;
+      --gold:   #c9a84c;
+      --gold2:  #e8c97a;
+      --white:  #f9f7f4;
+      --grey:   #8a9ab0;
+      --light:  #eef1f5;
+    }
+
+    html { font-family: 'Heebo', sans-serif; font-size: 16px; scroll-behavior: smooth; }
+    body { background: var(--white); color: var(--navy); }
+
+    /* ---------- NAV ---------- */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(13, 27, 42, 0.96);
+      backdrop-filter: blur(8px);
+      padding: 18px 40px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo {
+      color: var(--gold);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 10px 24px;
+      border-radius: 4px;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--gold2); }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex; align-items: center;
+      padding: 120px 40px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.08) 0%, transparent 60%);
+    }
+    .hero-inner { max-width: 800px; margin: 0 auto; position: relative; z-index: 1; }
+
+    .hero-tag {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid rgba(201,168,76,0.35);
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 32px;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--grey);
+      font-weight: 400;
+      line-height: 1.7;
+      max-width: 560px;
+      margin-bottom: 48px;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 16px 40px;
+      border-radius: 4px;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .hero-cta:hover { background: var(--gold2); transform: translateY(-1px); }
+
+    .hero-stats {
+      display: flex; gap: 48px;
+      margin-top: 72px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .stat-num {
+      font-size: 2rem; font-weight: 800; color: var(--white); display: block; line-height: 1;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--grey); margin-top: 6px; font-weight: 400; }
+
+    /* ---------- TRUTH ---------- */
+    .truth {
+      padding: 100px 40px;
+      background: var(--white);
+    }
+    .section-inner { max-width: 800px; margin: 0 auto; }
+
+    .section-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+    .section-body {
+      font-size: 1.05rem;
+      color: #3d5166;
+      line-height: 1.8;
+      max-width: 620px;
+    }
+    .section-body p + p { margin-top: 16px; }
+
+    .truth-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 56px;
+    }
+    .truth-card {
+      background: var(--light);
+      border-radius: 8px;
+      padding: 32px 28px;
+      border-right: 3px solid var(--gold);
+    }
+    .truth-card h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .truth-card p { font-size: 0.9rem; color: #4a6070; line-height: 1.65; }
+
+    /* ---------- PROCESS ---------- */
+    .process {
+      padding: 100px 40px;
+      background: var(--navy);
+    }
+    .process .section-title { color: var(--white); }
+    .process .section-body { color: var(--grey); }
+
+    .steps {
+      margin-top: 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .step {
+      display: flex;
+      gap: 32px;
+      align-items: flex-start;
+      padding: 36px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+    }
+    .step:last-child { border-bottom: none; }
+    .step-num {
+      flex-shrink: 0;
+      width: 48px; height: 48px;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .step-content h3 { font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+    .step-content p { font-size: 0.92rem; color: var(--grey); line-height: 1.7; }
+
+    /* ---------- WHY US ---------- */
+    .why {
+      padding: 100px 40px;
+      background: #f4f1ec;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin-top: 56px;
+      align-items: start;
+    }
+    .why-item { }
+    .why-item h3 {
+      font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 10px;
+    }
+    .why-item p { font-size: 0.92rem; color: #4a6070; line-height: 1.75; }
+    .why-item + .why-item { margin-top: 40px; }
+
+    .why-quote {
+      background: var(--navy);
+      border-radius: 10px;
+      padding: 48px 40px;
+    }
+    .why-quote blockquote {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--white);
+      line-height: 1.7;
+      border: none;
+    }
+    .why-quote cite {
+      display: block;
+      font-style: normal;
+      font-size: 0.82rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-top: 24px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ---------- FOR WHO ---------- */
+    .forwho {
+      padding: 100px 40px;
+      background: var(--white);
+    }
+    .audience-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 48px;
+    }
+    .audience-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 24px;
+      background: var(--light);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .audience-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ---------- CTA SECTION ---------- */
+    .cta-section {
+      padding: 120px 40px;
+      background: var(--navy);
+      text-align: center;
+    }
+    .cta-section .section-title { color: var(--white); }
+    .cta-section .section-body { color: var(--grey); margin: 20px auto 48px; text-align: center; }
+    .cta-main {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 1.1rem;
+      padding: 18px 52px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      letter-spacing: 0.02em;
+    }
+    .cta-main:hover { background: var(--gold2); transform: translateY(-2px); }
+    .cta-note {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--grey);
+      margin-top: 20px;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: #08111c;
+      padding: 32px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer .logo { font-size: 1rem; }
+    footer p { font-size: 0.8rem; color: #4a6070; }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .hero { padding: 100px 20px 60px; }
+      .hero-stats { gap: 28px; flex-wrap: wrap; }
+      .truth, .process, .why, .forwho, .cta-section { padding: 72px 20px; }
+      .why-grid { grid-template-columns: 1fr; gap: 40px; }
+      .step { gap: 20px; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="logo" href="#">Pulse Physio</a>
+    <a class="nav-cta" href="#contact">דברו איתנו</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-tag">שיקום צולבת</span>
+      <h1>
+        הניתוח<br/>
+        <em>לא מסיים</em><br/>
+        את הסיפור
+      </h1>
+      <p class="hero-sub">
+        שיקום צולבת הוא לא שאלה של כמה מהר חוזרים.
+        זו שאלה של איך חוזרים, ועם איזה גוף.
+      </p>
+      <a class="hero-cta" href="#contact">בואו נבין מה באמת קורה</a>
+
+      <div class="hero-stats">
+        <div>
+          <span class="stat-num">9-12</span>
+          <span class="stat-label">חודשי שיקום מלא</span>
+        </div>
+        <div>
+          <span class="stat-num">30%</span>
+          <span class="stat-label">חוזרים עם פציעה חוזרת</span>
+        </div>
+        <div>
+          <span class="stat-num">1</span>
+          <span class="stat-label">הזדמנות לשיקום נכון</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUTH -->
+  <section class="truth">
+    <div class="section-inner">
+      <span class="section-tag">האמת על שיקום צולבת</span>
+      <h2 class="section-title">הברך לא כואבת.<br/>אבל משהו עדיין לא חזר.</h2>
+      <div class="section-body">
+        <p>
+          רוב המטופלים גומרים פיזיו, חוזרים לאימונים, ומרגישים שהמספרים טובים.
+          אבל בשטח? היסוס בפנייה. פחד בנחיתה. חוסר ביטחון בתנועות שפעם היו אוטומטיות.
+        </p>
+        <p>
+          זה לא פסיכולוגי. זו פיזיולוגיה. השיקום לא הגיע עד הסוף.
+        </p>
+      </div>
+
+      <div class="truth-cards">
+        <div class="truth-card">
+          <h3>כוח שנראה תקין, אך לא מתפקד</h3>
+          <p>מכשיר מודד כוח. הגוף צריך גם שליטה, קואורדינציה ויציבות תחת עומס אמיתי.</p>
+        </div>
+        <div class="truth-card">
+          <h3>שיקום גנרי לא מספיק</h3>
+          <p>תרגילי סטנדרט עוזרים בהתחלה. חזרה מלאה לספורט דורשת עבודה ספציפית לגוף ולמטרה.</p>
+        </div>
+        <div class="truth-card">
+          <h3>הפחד הוא חלק מהפציעה</h3>
+          <p>מוח שחווה פציעה שינה את דפוסי התנועה. צריך לאמן את זה מחדש, לא להתעלם מזה.</p>
+        </div>
+        <div class="truth-card">
+          <h3>קצב הזמן לא קובע</h3>
+          <p>9 חודשים הוא ממוצע. המוכנות האמיתית נמדדת בתפקוד, לא בלוח שנה.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process">
+    <div class="section-inner">
+      <span class="section-tag">איך אנחנו עובדים</span>
+      <h2 class="section-title">שיקום מדויק,<br/>לא פרוטוקול גנרי</h2>
+      <p class="section-body">
+        כל מטופל מגיע עם היסטוריה אחרת, גוף אחר ומטרה אחרת.
+        אנחנו בונים את הדרך בהתאם לזה.
+      </p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h3>אבחון מעמיק של תנועה ותפקוד</h3>
+            <p>לא רק בדיקה של הברך. בדיקה של איך הגוף כולו זז, מה פוצה ומה לא עובד כמו שצריך.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h3>בניית תכנית אישית לפי שלב ומטרה</h3>
+            <p>חודש ראשון שונה מחודש שישי. ספורטאי שחוזר לפאדל שונה ממי שחוזר לריצה שבועית.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h3>עבודה על כוח, שליטה ומהירות</h3>
+            <p>לא רק חיזוק. בניית תגובה, יציבות דינמית ויכולת ביצוע תחת לחץ ספורטיבי אמיתי.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h3>בדיקות חזרה לפעילות</h3>
+            <p>לפני שחוזרים לשטח, בודקים שהגוף מוכן. לא מניחים. בודקים.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why">
+    <div class="section-inner">
+      <span class="section-tag">למה Pulse Physio</span>
+      <h2 class="section-title">פיזיותרפיה שמבינה<br/>מה עומד מאחורי הבעיה</h2>
+
+      <div class="why-grid">
+        <div>
+          <div class="why-item">
+            <h3>אבחון לפני הכל</h3>
+            <p>אנחנו לא מתחילים לעבוד לפני שאנחנו מבינים. הבנת הסיבה קובעת את כל הדרך.</p>
+          </div>
+          <div class="why-item">
+            <h3>עבודה אישית, לא קבוצות</h3>
+            <p>כל מפגש ממוקד בך. לא בפרוטוקול. לא בזמן שנגמר.</p>
+          </div>
+          <div class="why-item">
+            <h3>מוכוונות תוצאה</h3>
+            <p>המטרה היא לא לצלוח את הטיפול. המטרה היא שתחזור לאיפה שרצית להיות.</p>
+          </div>
+          <div class="why-item">
+            <h3>ניסיון בספורט</h3>
+            <p>אנחנו עובדים עם ספורטאים. מבינים את הדרישות של הגוף בשטח ובנות.</p>
+          </div>
+        </div>
+        <div>
+          <div class="why-quote">
+            <blockquote>
+              "חזרתי לפאדל אחרי שמונה חודשים.
+              לא כי עבר מספיק זמן.
+              כי הגוף שלי היה מוכן."
+            </blockquote>
+            <cite>מטופל, שיקום לאחר קרע צולבת קדמית</cite>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOR WHO -->
+  <section class="forwho">
+    <div class="section-inner">
+      <span class="section-tag">למי זה מתאים</span>
+      <h2 class="section-title">מטופלים שמגיעים לכאן<br/>יודעים מה הם מחפשים</h2>
+      <p class="section-body">
+        לא חיפשתם את הכי קרוב לבית. חיפשתם מקום שבאמת יבין.
+      </p>
+
+      <div class="audience-list">
+        <div class="audience-item"><span class="audience-dot"></span>אחרי ניתוח צולבת קדמית</div>
+        <div class="audience-item"><span class="audience-dot"></span>ספורטאים שרוצים לחזור נכון</div>
+        <div class="audience-item"><span class="audience-dot"></span>שחקני פאדל ואחרי פציעת ברך</div>
+        <div class="audience-item"><span class="audience-dot"></span>מי שניסה שיקום ולא הגיע לתוצאה</div>
+        <div class="audience-item"><span class="audience-dot"></span>אחרי ניתוח צולבת אחורית</div>
+        <div class="audience-item"><span class="audience-dot"></span>מי שחוזר לספורט ומרגיש חוסר ביטחון</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <div class="section-inner">
+      <h2 class="section-title">הצעד הראשון<br/>הוא השיחה</h2>
+      <p class="section-body">
+        לא טופס. לא עמידה בתור.
+        שיחה קצרה שבה נבין אם אנחנו המקום הנכון עבורך.
+      </p>
+      <a class="cta-main" href="https://wa.me/972XXXXXXXXX" target="_blank" rel="noopener">
+        דברו איתנו בוואטסאפ
+      </a>
+      <span class="cta-note">בדרך כלל עונים תוך שעה בשעות הפעילות</span>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a class="logo" href="#">Pulse Physio</a>
+    <p>© 2025 Pulse Physio. כל הזכויות שמורות.</p>
+  </footer>
+
+</body>
+</html>
